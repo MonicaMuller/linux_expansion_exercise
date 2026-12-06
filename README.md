@@ -36,15 +36,15 @@ Credit to Colt Steele’s Udemy course, **The Linux Command Line Bootcamp: Begin
 
 ### Part 2
 
-Using the files that we created in the previous section...
+Using the files created in the previous section...
 - List out all the files that end with the number `9`
 - List out all the filenames where the second-to-last character is `1`
-- List out all the files that start with afternoon and then end with the number `7`
+- List out all the files that start with `afternoon` and then end with the number `7`
 - Make a new folder called `Mornings`, and move all the files that start with `morning` inside of it.
 
 ### Part 3
 
-- Using a SINGLE command (with expansion), create the following folder structure.  You will need to use the `-p` option with mkdir!
+1. Using a SINGLE command (with expansion), create the following folder structure.
 
 ```bash
 Year/
@@ -62,7 +62,7 @@ Year/
 		House/
 ```
 
-- Finally, in each of the `Yard/` and `House/` directories, create a `todos.txt` file and a `done.txt` file.  Do this with a single line, without changing directories!  Use expansion! The resulting folder/file structure should look like this:
+3. Finally, in each of the `Yard/` and `House/` directories, create a `todos.txt` file and a `done.txt` file.  Do this with a single line, without changing directories!  Use expansion! The resulting folder/file structure should look like this:
 
 ```bash
 Year/
@@ -128,12 +128,19 @@ I then used `ls t*` with the wildcard character (`*`) to list entries beginning 
 
 ### Part 2
 
-**1. **
+**1. Using the files created in the previous section, 1) list out all the files that end with the number `9`, 2) list out all the filenames where the second-to-last character is `1`, 3) list out all the files that start with `afternoon` and then end with the number `7`, and 4) make a new folder called `Mornings`, and move all the files that start with `morning` inside of it.**
 <p>
-<img src="" height="100%" width="100%"/>
+<img src="https://i.imgur.com/MWFCTUQ.png" height="100%" width="100%"/>
 </p>
 
-Lorem ipsum
+I used globbing (wildcard expansion) to list files that matched specific filename patterns:
+- `ls *9` — Listed all files ending with the number `9`.
+- `ls *1?` — Listed all files where the second-to-last character was `1`. The `*` wildcard matches zero or more characters, while `?` matches exactly one character.
+- `ls afternoon*7` — Listed all files beginning with `afternoon` and ending with the number `7`.
+
+I then used `mkdir -p Mornings && mv morning* Mornings` to create the `Mornings` directory and move all files beginning with `morning` into it. By using `&&`, I ensured that the `mv` command would only execute if the `mkdir` command completed successfully.
+
+Finally, I used `ls Mornings/` to verify that all 30 morning files were present in the new directory. This allowed me to build on my previous knowledge of conditional command execution while incorporating wildcard expansion to work with multiple files efficiently.
 
 <br />
 <br />
