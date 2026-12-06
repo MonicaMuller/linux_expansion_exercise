@@ -4,15 +4,52 @@
 
 # Linux Exercise: Expansion
 
-In this exercise, I...
+In this exercise, I used brace expansion, wildcard expansion, and command substitution to efficiently create files and nested directory structures, generate filenames dynamically, and work with multiple files based on filename patterns.
 
 Credit to Colt Steele’s Udemy course, **The Linux Command Line Bootcamp: Beginner to Power User**, for providing both the exercise and the knowledge needed to complete it.
 <br />
 
-## Commands, Options, & Operators
+## Commands, Options, Operators, & Shell Expansion
 
-- `` — 
-  - `` — 
+### Commands & Options
+
+- `touch` — Creates empty files if they do not already exist or updates the timestamps of existing files.
+- `mkdir` — Creates directories.
+  - `-p` — Creates any necessary parent directories that do not already exist.
+- `mv` — Moves or renames files and directories.
+- `ls` — Lists directory contents.
+  - `-1` — Displays one directory entry per line.
+  - `-R` — Recursively lists directories and their contents.
+- `wc` — Counts lines, words, and bytes.
+  - `-l` — Displays the line count.
+- `date` — Displays the current date and time.
+  - `+"%m-%d-%y"` — Displays the current date in month-day-year format.
+    - `%m` — Two-digit month.
+    - `%d` — Two-digit day of the month.
+    - `%y` — Two-digit year.
+
+### Shell Operators
+
+- `|` — Passes the standard output (stdout) of one command to the standard input (stdin) of the next command, forming a pipeline.
+- `&&` — Executes the next command only if the preceding command completes successfully.
+
+### Shell Expansion
+
+#### Brace Expansion
+
+- `{a,b,c}` — Generates multiple strings using a comma-separated list of values.
+- `{1..30}` — Generates a numerical sequence from 1 through 30.
+- Multiple brace expansions can be combined to generate every combination of the specified values.
+
+#### Wildcard Expansion (Globbing)
+
+- `*` — Matches zero or more characters.
+- `?` — Matches exactly one character.
+- Wildcards can be combined with other characters to match specific filename patterns.
+
+#### Command Substitution
+
+- `$(command)` — Executes the specified command and substitutes its standard output in place of the expression.
 
 ## The Exercise
 
@@ -62,7 +99,7 @@ Year/
 		House/
 ```
 
-3. Finally, in each of the `Yard/` and `House/` directories, create a `todos.txt` file and a `done.txt` file.  Do this with a single line, without changing directories!  Use expansion! The resulting folder/file structure should look like this:
+2. Finally, in each of the `Yard/` and `House/` directories, create a `todos.txt` file and a `done.txt` file. Do this with a single line, without changing directories! Use expansion! The resulting folder/file structure should look like this:
 
 ```bash
 Year/
@@ -100,7 +137,7 @@ Year/
 
 ### Part 1
 
-**1. Create the following 60 files **using a single command** with the power of expansion!**
+**1. Create the 60 files shown above in the "The Exercise" section **using a single command** with the power of expansion!**
 <p>
 <img src="https://i.imgur.com/OGzKd0H.png" height="100%" width="100%"/>
 </p>
@@ -148,14 +185,28 @@ Finally, I used `ls Mornings/` to verify that all 30 morning files were present 
 
 ### Part 3
 
-**1. **
+**1. Using a SINGLE command (with expansion), create the above folder structure shown in the "The Exercise" section.**
 <p>
-<img src="" height="100%" width="100%"/>
+<img src="https://i.imgur.com/3wIUJAw.png" height="100%" width="100%"/>
 </p>
 
-Lorem ipsum
+I used `mkdir -p Year/{Winter/,Spring/,Summer/,Fall/}{Yard/,House/}` to create the entire directory structure using a single command. The first brace expansion generated the four seasonal directories, while the second generated the `Yard` and `House` subdirectories within each season. The `-p` option allowed me to create all necessary parent directories without having to create them individually.
+
+I then used `ls` to confirm that the `Year` directory had been created, followed by `ls -R Year/` to recursively list its contents and verify that the entire directory structure matched the exercise requirements.
 
 <br />
 <br />
 
-✨ Lorem ipsum
+**2. Finally, in each of the `Yard/` and `House/` directories, create a `todos.txt` file and a `done.txt` file. Do this with a single line, without changing directories! Use expansion!**
+<p>
+<img src="https://i.imgur.com/rkyj1Oy.png" height="100%" width="100%"/>
+</p>
+
+I used `touch Year/{Winter,Spring,Summer,Fall}/{Yard,House}/{todos,done}.txt` to create all 16 files using a single command without changing directories. The three brace expansions generated every combination of seasonal directories, `Yard` and `House` subdirectories, and filenames, allowing me to specify the `.txt` extension only once.
+
+I then used `ls -R` with relative paths to recursively list the contents of each seasonal directory individually and verify that both `todos.txt` and `done.txt` were successfully created in every `Yard` and `House` subdirectory.
+
+<br />
+<br />
+
+✨ I really enjoyed seeing how much can be accomplished with shell expansion using just a single command. It was also fun revisiting brace expansion, which I had previously explored on my own, and building on that knowledge with wildcard expansion and command substitution. I'm excited to discover more efficient ways to work in the Linux terminal, especially as I work toward learning automation.
